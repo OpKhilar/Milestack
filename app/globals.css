@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * GLOBAL BRAND PALETTE — the single source of truth for color.
+ *
+ *   Primary   #6C151E  (hsl 353.8 67.5% 25.3%) — navbar, headings, primary buttons, active states
+ *   Accent    #0F3D3A  (hsl 176 60.5% 14.9%)  — key CTAs, payment badges, step indicators, progress
+ *   Surface   #F5DABF  (hsl 30 73% 85.5%)     — canvas background, neutral card fills, subtle borders
+ *
+ * All shadcn/ui components read these variables, so every component inherits
+ * the brand colors automatically.
+ */
+@layer base {
+  :root {
+    /* Brand tokens */
+    --primary: 353.8 67.5% 25.3%; /* #6C151E */
+    --primary-foreground: 30 73% 94%; /* warm cream text on primary */
+    --accent: 176 60.5% 14.9%; /* #0F3D3A */
+    --accent-foreground: 30 73% 94%; /* warm cream text on accent */
+    /* Accent tints — used for status badges & metric highlights.
+       All are lighter/lightened variants of #0F3D3A. */
+    --accent-strong: 176 70% 10%; /* deepest, for text on tint */
+    --accent-tint-strong: 176 55% 88%; /* solid tint fill */
+    --accent-tint-soft: 176 45% 93%; /* softer tint fill */
+    --accent-tint-border: 176 50% 78%; /* tint border */
+    --background: 30 73% 85.5%; /* #F5DABF */
+    --foreground: 354 30% 12%; /* #281517 warm near-black */
+
+    /* Surfaces derived from the brand palette */
+    --card: 30 75% 89%; /* lighter cream tint of the surface */
+    --card-foreground: 354 30% 12%;
+    --popover: 30 75% 91%;
+    --popover-foreground: 354 30% 12%;
+    --secondary: 30 55% 87%; /* warm neutral fill */
+    --secondary-foreground: 354 40% 20%;
+    --muted: 30 40% 82%;
+    --muted-foreground: 354 12% 35%;
+    --border: 30 45% 77%; /* subtle warm border */
+    --input: 30 40% 72%;
+    --ring: 353.8 67.5% 25.3%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 30 73% 94%;
+
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-primary;
+  }
+}
